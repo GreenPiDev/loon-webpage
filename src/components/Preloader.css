@@ -1,0 +1,55 @@
+.preloader {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  color: var(--c-ink);
+  z-index: 2;
+}
+
+.preloader__count-wrap {
+  position: absolute;
+  top: clamp(1rem, 3vh, 2rem);
+  left: 50%;
+  transform: translateX(-50%);
+  overflow: hidden;
+  line-height: 1;
+}
+
+.preloader__count {
+  display: block;
+  font-size: clamp(4.5rem, 9vw, 8rem);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+  padding: 0.04em 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.preloader__brand {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+
+.preloader__loading {
+  position: absolute;
+  bottom: clamp(0.75rem, 2vh, 1.25rem);
+  left: 50%;
+  translate: -50% 0;
+  font-size: 0.75rem;
+}
+
+.preloader__bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(0.5rem, 1.6vh, 1rem);
+  background: var(--c-accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+}

@@ -1,0 +1,117 @@
+.featured {
+  padding-top: var(--section);
+}
+
+.featured__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.featured__title {
+  font-size: var(--fs-h2);
+  letter-spacing: -0.05em;
+  max-width: 16ch;
+}
+
+.featured__count {
+  font-size: var(--fs-h2);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  color: var(--c-faint);
+}
+
+.featured__intro {
+  padding-top: 1.5rem;
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.featured__intro p {
+  max-width: 46ch;
+}
+
+.featured__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.feature {
+  position: relative;
+  display: block;
+  height: clamp(28rem, 92svh, 64rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+@media (max-width: 899px) {
+  .feature {
+    height: 78svh;
+  }
+}
+
+.feature__visual {
+  position: absolute;
+  inset: 0;
+}
+
+.feature__visual .visual__media {
+  transition: filter 0.8s var(--ease-out);
+}
+
+.feature__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+}
+
+.feature__text {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: clamp(3rem, 14%, 9rem);
+  translate: -50% 0;
+  width: calc(100% - var(--pad) * 2);
+  text-align: center;
+}
+
+.feature__title {
+  font-size: var(--fs-h2);
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+
+.feature__meta {
+  margin-top: 1.25rem;
+}
+
+@media (hover: hover) {
+  .feature:hover .visual__media canvas {
+    filter: saturate(1.25) brightness(1.08);
+  }
+}
+
+.featured__all {
+  display: grid;
+  place-items: center;
+  padding-block: clamp(5rem, 14vw, 12rem);
+  text-align: center;
+}
+
+.featured__all-text {
+  font-size: var(--fs-display);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 0.06em;
+  transition: background-size 0.8s var(--ease-out), color 0.4s;
+  padding-bottom: 0.05em;
+}
+
+@media (hover: hover) {
+  .featured__all:hover .featured__all-text {
+    background-size: 100% 0.06em;
+  }
+}

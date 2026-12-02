@@ -1,0 +1,150 @@
+.sectorp__hero {
+  position: relative;
+  height: 100svh;
+  min-height: 32rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.sectorp__hero-visual {
+  position: absolute;
+  inset: 0;
+}
+
+.sectorp__hero-text {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: clamp(3rem, 12vh, 8rem);
+  translate: -50% 0;
+  width: calc(100% - var(--pad) * 2);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.sectorp__title {
+  font-size: var(--fs-display);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.sectorp__facts {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.sectorp__facts dd {
+  margin-top: 0.4rem;
+  font-size: 1.125rem;
+}
+
+.sectorp__intro {
+  font-size: var(--fs-lead);
+  line-height: 1.4;
+  max-width: 34ch;
+}
+
+.sectorp__qa {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--c-line);
+  max-width: 52ch;
+}
+
+.sectorp__qa h2 {
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+}
+
+.sectorp__cta {
+  margin-top: 2.25rem;
+}
+
+.brand-block {
+  padding-block: clamp(3rem, 6vw, 5rem);
+  border-top: 1px solid var(--c-line);
+}
+
+.brand-block__head p {
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 900px) {
+  .brand-block__head {
+    position: sticky;
+    top: calc(var(--header-h) + 1rem);
+    align-self: start;
+  }
+}
+
+.brand-block__intro {
+  max-width: 52ch;
+}
+
+.brand-block__works {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem var(--gap);
+  align-items: start;
+  margin-block: 2.5rem;
+}
+
+@media (min-width: 1100px) {
+  .brand-block__works {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 479px) {
+  .brand-block__works {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Sonraki ---------- */
+
+.next {
+  position: relative;
+  display: block;
+  height: clamp(24rem, 75svh, 48rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.next__visual {
+  position: absolute;
+  inset: 0;
+}
+
+.next__text {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  text-align: center;
+  padding: var(--pad);
+}
+
+.next__name {
+  font-size: var(--fs-display);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  transition: transform 0.9s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .next:hover .next__name {
+    transform: scale(1.04);
+  }
+}

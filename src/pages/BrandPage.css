@@ -1,0 +1,57 @@
+.brandp {
+  padding-top: calc(var(--header-h) + clamp(4rem, 14vh, 9rem));
+  padding-bottom: var(--section);
+}
+
+.brandp__head {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.brandp__title {
+  font-size: var(--fs-display);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.brandp__info {
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+.brandp__intro {
+  font-size: var(--fs-lead);
+  line-height: 1.4;
+  max-width: 34ch;
+}
+
+.brandp__site {
+  margin-top: 1.5rem;
+}
+
+.brandp__works {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem var(--gap);
+  align-items: start;
+}
+
+@media (min-width: 1000px) {
+  .brandp__works {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 479px) {
+  .brandp__works {
+    grid-template-columns: 1fr;
+  }
+}
+
+.brandp__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: clamp(4rem, 8vw, 6rem);
+}

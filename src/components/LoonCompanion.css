@@ -1,0 +1,24 @@
+.loon-companion {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  width: clamp(104px, 13vw, 210px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.loon-companion canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loon-companion {
+    display: none;
+  }
+}

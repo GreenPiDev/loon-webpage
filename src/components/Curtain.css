@@ -1,0 +1,30 @@
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #fff;
+  color: var(--c-ink);
+  visibility: hidden;
+  clip-path: inset(100% 0% 0% 0%);
+  display: grid;
+  place-items: center;
+}
+
+.curtain__mark-wrap {
+  overflow: hidden;
+  padding: 0.1em 0.2em;
+}
+
+.curtain__mark {
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  transform: translateY(110%);
+}
+
+.curtain__mark sup,
+.preloader__brand sup {
+  font-size: 0.5em;
+  vertical-align: 0.9em;
+  margin-left: 0.04em;
+}

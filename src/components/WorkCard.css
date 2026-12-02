@@ -1,0 +1,20 @@
+.work__visual {
+  aspect-ratio: 4 / 5;
+}
+
+.work__visual--reels,
+.work__visual--story {
+  aspect-ratio: 9 / 14;
+}
+
+.work__type {
+  margin-top: 1rem;
+}
+
+.work__title {
+  margin-top: 0.4rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}

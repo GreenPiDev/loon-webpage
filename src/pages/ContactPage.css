@@ -1,0 +1,62 @@
+.contactp {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.contactp__media {
+  position: relative;
+  height: 70svh;
+  min-height: 26rem;
+  overflow: hidden;
+}
+
+.contactp__visual {
+  position: absolute;
+  inset: 0;
+}
+
+.contactp__title {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  font-size: var(--fs-display);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.contactp__info {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding: 3.5rem var(--pad) var(--section);
+}
+
+.contactp__intro {
+  font-size: var(--fs-lead);
+  line-height: 1.4;
+  max-width: 28ch;
+}
+
+@media (min-width: 900px) {
+  .contactp {
+    grid-template-columns: 1fr 1fr;
+    min-height: 100svh;
+  }
+  .contactp__info {
+    order: -1;
+    justify-content: center;
+    padding: calc(var(--header-h) + 3rem) var(--pad) 3rem;
+  }
+  .contactp__media {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+  .contactp__title {
+    font-size: clamp(3rem, 5.4vw, 6rem);
+  }
+}

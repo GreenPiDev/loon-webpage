@@ -1,0 +1,19 @@
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { SplitText } from 'gsap/SplitText'
+import { useGSAP } from '@gsap/react'
+
+gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP)
+gsap.defaults({ ease: 'power3.out', duration: 1 })
+// ScrollTrigger yenilemede eski kaydırma konumunu hatırlayıp geri yüklemesin
+ScrollTrigger.clearScrollMemory('manual')
+
+export { gsap, ScrollTrigger, SplitText, useGSAP }
+
+export const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+export const isTouchDevice = () =>
+  typeof window !== 'undefined' && window.matchMedia('(hover: none), (pointer: coarse)').matches
+
+export const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => r()))
