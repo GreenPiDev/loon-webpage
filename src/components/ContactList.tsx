@@ -12,7 +12,7 @@ export function ContactList({ className = '' }: { className?: string }) {
       <div className="clist__item">
         <dt>{t('contact.email')}</dt>
         <dd>
-          <a href={`mailto:${site.email}`} className="ulink">
+          <a href={site.emailHref} className="ulink">
             {site.email} <ArrowUpRight />
           </a>
         </dd>

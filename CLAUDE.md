@@ -25,6 +25,7 @@
 ## Yapı
 - `providers/` SmoothScroll (Lenis), Transition (preloader, perde, `go()`, `ready`).
 - `components/` tekrar kullanılan parçalar, `sections/` ana sayfa bölümleri, `pages/` rotalar, `data/` içerik.
+- İletişim bilgileri (e-posta, telefon, adres, saatler, sosyal medya) yalnızca `src/data/site.ts` içinde tanımlanır; bileşenlere elle yazılmaz, `site` nesnesinden okunur. E-posta: loon@loon.com.tr.
 - Yer tutucular `TODO(LOON)` ile işaretli: iletişim bilgileri, rakamlar, markalar/işler, görseller.
 
 ## Kurallar

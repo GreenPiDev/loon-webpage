@@ -148,7 +148,7 @@ export function Header() {
           ))}
         </nav>
         <div className="menu__foot">
-          <a href={`mailto:${site.email}`} className="ulink" tabIndex={open ? 0 : -1}>
+          <a href={site.emailHref} className="ulink" tabIndex={open ? 0 : -1}>
             {site.email}
           </a>
           <div className="menu__social">

@@ -62,7 +62,7 @@ export function Footer() {
           {t('footer.cta')}
         </SplitReveal>
         <div className="footer__cta-actions col-wide">
-          <Button href={`mailto:${site.email}`}>{site.email}</Button>
+          <Button href={site.emailHref}>{site.email}</Button>
           <Button to={path('/contact')} variant="light">
             {t('contact.cta')}
           </Button>
@@ -110,7 +110,7 @@ export function Footer() {
           <h2 className="mono footer__head">{t('contact.label')}</h2>
           <ul>
             <li>
-              <a href={`mailto:${site.email}`} className="ulink">
+              <a href={site.emailHref} className="ulink">
                 {site.email}
               </a>
             </li>
