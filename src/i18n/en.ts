@@ -35,7 +35,7 @@ const en: Dict = {
     lead: 'Where your brand stands out through creativity.',
     tags: ['Advertising', 'Social Media', 'Production', 'Web'],
     scroll: 'Scroll down',
-    since: 'Est. 2019',
+    since: 'Est. 2026',
   },
   showreel: {
     label: 'Showreel',

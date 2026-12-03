@@ -33,7 +33,7 @@ const tr = {
     lead: 'Markanızın yaratıcılıkla öne çıktığı yer.',
     tags: ['Reklam', 'Sosyal Medya', 'Prodüksiyon', 'Web'],
     scroll: 'Aşağı kaydır',
-    since: 'Est. 2019',
+    since: 'Est. 2026',
   },
   showreel: {
     label: 'Showreel',

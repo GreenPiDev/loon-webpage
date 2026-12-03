@@ -50,5 +50,5 @@ export const stats: Stat[] = [
   { value: 120, suffix: '+', label: { tr: 'Tamamlanan proje', en: 'Projects delivered' } },
   { value: 9, label: { tr: 'Uzmanlaştığımız sektör', en: 'Sectors of expertise' } },
   { value: 4.2, decimals: 1, suffix: 'x', label: { tr: 'Ortalama reklam getirisi', en: 'Average return on ad spend' } },
-  { value: 2019, plain: true, label: { tr: 'Kuruluş yılı', en: 'Founded' } },
+  { value: 2026, plain: true, label: { tr: 'Kuruluş yılı', en: 'Founded' } },
 ]
