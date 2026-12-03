@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { Curtain, type CurtainHandle } from '../components/Curtain'
 import { Preloader } from '../components/Preloader'
 import { ScrollTrigger, nextFrame } from '../lib/gsap'
+import { pageLabel } from '../lib/pageLabel'
 import { useLenis } from './SmoothScroll'
 
 type TransitionContextValue = {
@@ -48,7 +49,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       if (busy.current) return
       busy.current = true
       lenis?.stop()
-      await curtain.current?.cover()
+      await curtain.current?.cover(pageLabel(to))
       setReady(false)
       navigate(path, { state: { viaCurtain: true } })
       await nextFrame()
@@ -59,7 +60,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       ScrollTrigger.refresh()
       if (hash) scrollToHash(hash, true)
       const revealing = curtain.current?.reveal()
-      window.setTimeout(() => setReady(true), 350)
+      window.setTimeout(() => setReady(true), 200)
       await revealing
       busy.current = false
     },

@@ -3,8 +3,8 @@ import { gsap } from '../lib/gsap'
 import './Curtain.css'
 
 export type CurtainHandle = {
-  /** Perde alttan yükselip ekranı kapatır */
-  cover: () => Promise<void>
+  /** Perde alttan yükselip ekranı kapatır; label verilirse ortada hedef sayfanın adı yazar */
+  cover: (label?: string) => Promise<void>
   /** Perde yukarı çekilerek sayfayı açar */
   reveal: () => Promise<void>
 }
@@ -17,24 +17,27 @@ export const Curtain = forwardRef<CurtainHandle, Props>(function Curtain({ initi
   const mark = useRef<HTMLDivElement>(null)
 
   useImperativeHandle(ref, () => ({
-    cover: () =>
+    cover: (label) =>
       new Promise((resolve) => {
-        const tl = gsap.timeline({ onComplete: () => resolve() })
-        tl.set(root.current, { visibility: 'visible', clipPath: 'inset(100% 0% 0% 0%)' })
-          .set(mark.current, { yPercent: 110, opacity: 1 })
-          .to(root.current, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.85, ease: 'expo.inOut' })
-          .to(mark.current, { yPercent: 0, duration: 0.6, ease: 'expo.out' }, '-=0.35')
+        // Yazı perdenin üstünde, perdeyle birlikte kayarak gelir (ayrı animasyonu yok)
+        if (label && mark.current) mark.current.textContent = label
+        gsap.set(mark.current, { y: 0, yPercent: 0, opacity: 1 })
+        gsap
+          .timeline({ onComplete: () => resolve() })
+          .set(root.current, { visibility: 'visible', clipPath: 'inset(0% 0% 0% 0%)', yPercent: 100 })
+          .to(root.current, { yPercent: 0, duration: 0.7, ease: 'power3.inOut' })
       }),
     reveal: () =>
       new Promise((resolve) => {
-        const tl = gsap.timeline({
-          onComplete: () => {
-            gsap.set(root.current, { visibility: 'hidden' })
-            resolve()
-          },
-        })
-        tl.to(mark.current, { yPercent: -110, duration: 0.5, ease: 'expo.in' })
-          .to(root.current, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1, ease: 'expo.inOut' }, '-=0.15')
+        gsap
+          .timeline({
+            onComplete: () => {
+              gsap.set(root.current, { visibility: 'hidden' })
+              resolve()
+            },
+          })
+          .to(mark.current, { yPercent: -110, duration: 0.4, ease: 'power2.in' })
+          .to(root.current, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.75, ease: 'power3.inOut' }, '-=0.2')
       }),
   }))
 

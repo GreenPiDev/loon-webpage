@@ -12,14 +12,18 @@
 
 .curtain__mark-wrap {
   overflow: hidden;
-  padding: 0.1em 0.2em;
+  /* Türkçe büyük harf işaretleri (İ, Ö, Ü) kırpılmasın */
+  padding: 0.25em 0.2em 0.15em;
+  max-width: calc(100vw - var(--pad) * 2);
+  text-align: center;
 }
 
 .curtain__mark {
   font-size: clamp(1.5rem, 2vw, 2rem);
   font-weight: 600;
   letter-spacing: -0.05em;
-  transform: translateY(110%);
+  /* Açılış ekranında gizli; perde geçişinde görünür yapılır */
+  opacity: 0;
 }
 
 .curtain__mark sup,
