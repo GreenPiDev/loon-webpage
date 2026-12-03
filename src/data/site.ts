@@ -4,10 +4,30 @@ import type { L } from '../i18n'
  * Sitenin tüm iletişim bilgileri burada tanımlanır. Header, Footer, iletişim listesi ve
  * diğer her yer bilgiyi buradan okur; değişiklik yalnızca bu dosyada yapılır.
  * `mailto:` / `tel:` bağlantıları değerlerden otomatik üretilir.
- * TODO(LOON): telefon, adres, çalışma saatleri ve sosyal medya linkleri yer tutucudur.
+ * TODO(LOON): çalışma saatleri yer tutucudur.
  */
 const email = 'loon@loon.com.tr'
-const phone = '+90 500 000 00 00'
+const phone = '+90 545 530 52 85'
+
+/**
+ * Şehirlerimiz. `address` olan ofis harita bağlantısıyla gösterilir; Antalya'da sabit
+ * adres yok, orada `note` gösterilir (yerinde hizmet, randevuyla görüşme).
+ */
+export type Office = { city: L; address?: L; mapHref?: string; note?: L }
+
+const ankaraAddress = 'Konutkent Mah. Gümüş Cad. No:40, Çankaya/Ankara'
+
+const offices: Office[] = [
+  {
+    city: { tr: 'Ankara', en: 'Ankara' },
+    address: { tr: ankaraAddress, en: `${ankaraAddress}, Türkiye` },
+    mapHref: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ankaraAddress)}`,
+  },
+  {
+    city: { tr: 'Antalya', en: 'Antalya' },
+    note: { tr: 'Antalya genelinde yerinde hizmet, görüşmeler randevuyla.', en: 'On-site across Antalya, meetings by appointment.' },
+  },
+]
 
 export const site = {
   name: 'LOON',
@@ -15,13 +35,11 @@ export const site = {
   emailHref: `mailto:${email}`,
   phone,
   phoneHref: `tel:${phone.replace(/[^\d+]/g, '')}`,
-  address: { tr: 'Örnek Mah. 1. Sokak No:1, Antalya', en: 'Örnek Mah. 1. Sokak No:1, Antalya, Türkiye' } as L,
-  mapHref: 'https://maps.google.com/?q=Antalya',
+  offices,
   hours: { tr: 'Pazartesi – Cumartesi, 09:00 – 19:00', en: 'Monday – Saturday, 09:00 – 19:00' } as L,
   social: [
-    { label: 'Instagram', href: 'https://instagram.com/' },
-    { label: 'LinkedIn', href: 'https://linkedin.com/' },
-    { label: 'Behance', href: 'https://behance.net/' },
+    { label: 'Instagram', href: 'https://www.instagram.com/loonmedya/' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/loonmedya/' },
   ],
 }
 

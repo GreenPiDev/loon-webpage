@@ -119,7 +119,12 @@ export function Footer() {
                 {site.phone}
               </a>
             </li>
-            <li className="mute">{l(site.address)}</li>
+            {site.offices.map((o) => (
+              <li key={l(o.city)} className="mute">
+                {l(o.city)}
+                {o.address ? ` — ${l(o.address)}` : ''}
+              </li>
+            ))}
           </ul>
         </div>
       </div>

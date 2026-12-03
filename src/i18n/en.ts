@@ -72,7 +72,7 @@ const en: Dict = {
     title: 'Let’s take the next step together.',
     email: 'Email',
     phone: 'Phone',
-    address: 'Address',
+    address: 'Offices',
     hours: 'Working hours',
     social: 'Social media',
     cta: 'Write to us',

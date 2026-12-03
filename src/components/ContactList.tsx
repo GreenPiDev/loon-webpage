@@ -27,10 +27,19 @@ export function ContactList({ className = '' }: { className?: string }) {
       </div>
       <div className="clist__item">
         <dt>{t('contact.address')}</dt>
-        <dd>
-          <a href={site.mapHref} target="_blank" rel="noreferrer" className="ulink">
-            {l(site.address)} <ArrowUpRight />
-          </a>
+        <dd className="clist__offices">
+          {site.offices.map((o) => (
+            <p key={l(o.city)} className="clist__office">
+              <span className="mono clist__city">{l(o.city)}</span>
+              {o.address && o.mapHref ? (
+                <a href={o.mapHref} target="_blank" rel="noreferrer" className="ulink">
+                  {l(o.address)} <ArrowUpRight />
+                </a>
+              ) : (
+                <span>{o.note && l(o.note)}</span>
+              )}
+            </p>
+          ))}
         </dd>
       </div>
       <div className="clist__item">

@@ -21,3 +21,19 @@
   align-items: flex-start;
   gap: 0.35rem;
 }
+
+.clist__offices {
+  display: grid;
+  gap: 1rem;
+}
+
+.clist__office {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.clist__city {
+  color: var(--c-mute);
+}

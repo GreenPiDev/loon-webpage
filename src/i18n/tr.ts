@@ -70,7 +70,7 @@ const tr = {
     title: 'Bir sonraki adımı birlikte atalım.',
     email: 'E-posta',
     phone: 'Telefon',
-    address: 'Adres',
+    address: 'Ofislerimiz',
     hours: 'Çalışma saatleri',
     social: 'Sosyal medya',
     cta: 'Bize yazın',
