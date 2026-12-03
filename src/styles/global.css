@@ -46,18 +46,27 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Siyah zemin üzerine gri scrollbar (scrollbar-color miras alınır, iç kaydırma alanları da aynı görünür) */
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+  scrollbar-color: #555555 #000000;
 }
 
-html::-webkit-scrollbar {
-  width: 6px;
+/* scrollbar-color desteklemeyen eski WebKit/Safari için */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
-html::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.24);
+::-webkit-scrollbar-track {
+  background: #000000;
 }
-html::-webkit-scrollbar-track {
-  background: transparent;
+::-webkit-scrollbar-thumb {
+  background: #555555;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #777777;
+}
+::-webkit-scrollbar-corner {
+  background: #000000;
 }
 
 /* Sayfa içeriği footer küresinin (Footer.css .footer__glow) üstünde kalır */
