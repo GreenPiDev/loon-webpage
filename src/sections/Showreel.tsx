@@ -15,7 +15,6 @@ const LAYERS = reelVideos
 export function Showreel() {
   const { t } = useLang()
   const root = useRef<HTMLElement>(null)
-  const index = useRef<HTMLSpanElement>(null)
   const caption = useRef<HTMLSpanElement>(null)
   const captions = t('showreel.caption', { returnObjects: true }) as string[]
 
@@ -51,7 +50,6 @@ export function Showreel() {
             const i = Math.min(layers.length - 1, Math.floor(self.progress * layers.length * 0.999 + 0.25))
             if (i === current) return
             current = i
-            if (index.current) index.current.textContent = String(i + 1).padStart(2, '0')
             if (caption.current) {
               gsap.fromTo(caption.current, { yPercent: 100 }, { yPercent: 0, duration: 0.5, ease: 'expo.out' })
               caption.current.textContent = captions[i] ?? ''
@@ -88,9 +86,6 @@ export function Showreel() {
               <span ref={caption} className="reel__caption">
                 {captions[0]}
               </span>
-            </span>
-            <span>
-              <span ref={index}>01</span> / {String(LAYERS.length).padStart(2, '0')}
             </span>
           </div>
         </div>

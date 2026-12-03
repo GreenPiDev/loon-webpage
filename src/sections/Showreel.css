@@ -66,21 +66,9 @@
   position: absolute;
   z-index: 11;
   inset: auto 0 0 0;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: end;
-  gap: 1rem;
+  display: flex;
+  justify-content: center;
   padding: var(--pad);
-}
-
-/* Sol sütun boş: hizmet adı ortada, sayaç sağda */
-.reel__caption-wrap {
-  grid-column: 2;
-}
-
-.reel__meta > :last-child {
-  grid-column: 3;
-  justify-self: end;
 }
 
 .reel__caption-wrap {
@@ -90,16 +78,6 @@
 
 .reel__caption {
   display: block;
-}
-
-@media (max-width: 599px) {
-  .reel__meta {
-    grid-template-columns: 1fr auto;
-  }
-  .reel__caption-wrap,
-  .reel__meta > :last-child {
-    grid-column: auto;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
