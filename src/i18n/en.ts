@@ -9,7 +9,6 @@ const en: Dict = {
     skip: 'Skip to content',
     explore: 'Explore',
     view: 'View',
-    backToTop: 'Back to top',
     brands_one: '{{count}} brand',
     brands_other: '{{count}} brands',
     works_one: '{{count}} work',
@@ -32,10 +31,6 @@ const en: Dict = {
   },
   hero: {
     title: 'Digital Agency',
-    lead: 'Where your brand stands out through creativity.',
-    tags: ['Advertising', 'Social Media', 'Production', 'Web'],
-    scroll: 'Scroll down',
-    since: 'Est. 2026',
   },
   showreel: {
     label: 'Showreel',
@@ -49,10 +44,8 @@ const en: Dict = {
   },
   sectors: {
     label: 'Sectors',
-    title: 'We work sector by sector.',
     intro:
       'Every sector has its own language, its own customers and its own advertising rules. Pick a sector to see the brands we work with in that field.',
-    all: 'All sectors',
   },
   services: {
     label: 'What we do',
@@ -61,7 +54,6 @@ const en: Dict = {
   process: {
     label: 'Process',
     title: 'Four steps, with no room for guesswork.',
-    outro: 'The numbers make the call.',
   },
   numbers: {
     label: 'LOON in numbers',
@@ -75,15 +67,6 @@ const en: Dict = {
     address: 'Offices',
     hours: 'Working hours',
     social: 'Social media',
-    cta: 'Write to us',
-  },
-  footer: {
-    cta: 'Have a project in mind?',
-    site: 'Website',
-    sectors: 'Sectors',
-    social: 'Social',
-    rights: 'All rights reserved.',
-    privacy: 'Privacy',
   },
   aboutPage: {
     title: 'About',

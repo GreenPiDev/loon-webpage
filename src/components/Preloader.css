@@ -30,9 +30,24 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
-  font-weight: 600;
-  letter-spacing: -0.05em;
+  display: flex;
+  align-items: flex-start;
+  white-space: nowrap;
+  font-size: clamp(2.75rem, 7vw, 6rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+/* Header logosuyla aynı: ® iri, üst kenarı büyük harflerle hizalı */
+.preloader__brand sup {
+  font-size: 0.8em;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  vertical-align: baseline;
+  margin-left: 0.04em;
+  margin-top: 0.03em;
 }
 
 .preloader__loading {

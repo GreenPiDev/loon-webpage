@@ -73,7 +73,13 @@
   padding: var(--pad);
 }
 
+/* Sol sütun boş: hizmet adı ortada, sayaç sağda */
+.reel__caption-wrap {
+  grid-column: 2;
+}
+
 .reel__meta > :last-child {
+  grid-column: 3;
   justify-self: end;
 }
 
@@ -87,11 +93,12 @@
 }
 
 @media (max-width: 599px) {
-  .reel__meta > :first-child {
-    display: none;
-  }
   .reel__meta {
     grid-template-columns: 1fr auto;
+  }
+  .reel__caption-wrap,
+  .reel__meta > :last-child {
+    grid-column: auto;
   }
 }
 

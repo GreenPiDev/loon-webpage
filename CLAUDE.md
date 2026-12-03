@@ -7,8 +7,8 @@
 - İlk deneme `../13-loon-website` beğenilmedi. Oradan yalnızca altyapı (Lenis, GSAP, i18n, TLink) ve kaydırmaya eşlik eden 3B loon kuşu (`LoonCompanion`, `loonModel`) alındı.
 
 ## Tasarım dili (Daima)
-- Zemin `#141414` (`--c-bg`), koyu katman `#0d0d0d`, metin beyaz, tek vurgu turuncu `#ff5e00` (`--c-accent`). Tüm sitede hafif grain dokusu var. Yeni renk eklemeden önce `styles/global.css` içindeki token'lara bak.
-- Fontlar: `Manrope Variable` (her şey) ve `Geist Mono` (küçük, BÜYÜK HARFLİ etiketler: kategori, "AŞAĞI KAYDIR", footer başlıkları). Başka font eklenmez.
+- Zemin siyah `#000000` (`--c-bg`, `--c-bg-deep`), yükseltilmiş katman `#111111`, metin beyaz, tek vurgu turuncu `#ff5e00` (`--c-accent`). Tüm sitede hafif grain dokusu var. Yeni renk eklemeden önce `styles/global.css` içindeki token'lara bak.
+- Fontlar: `Manrope Variable` (her şey) ve `Geist Mono` (küçük, BÜYÜK HARFLİ etiketler: kategori, bölüm etiketleri, footer başlıkları). Başka font eklenmez.
 - Büyük başlıklarda sıkı harf aralığı (-0.04em … -0.06em), satır aralığı 1–1.2. Boyutlar `--fs-*` token'larıyla.
 - Köşeler keskin (border-radius yok). Medya tam genişlik ya da 16px kenar boşluğuyla (`--pad`).
 - Izgara: masaüstünde 4 sütun. Bölüm etiketi 1. sütunda, içerik 2–3. sütunda, ek öğe 4. sütunda. Mobilde tek sütun.

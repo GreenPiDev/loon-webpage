@@ -8,11 +8,11 @@ export function Numbers() {
   const { t, l } = useLang()
   return (
     <section className="numbers section" id="numbers">
-      <div className="grid4">
+      <div className="grid4 numbers__head">
         <SplitReveal as="h2" className="label col-label">
           {t('numbers.label')}
         </SplitReveal>
-        <SplitReveal as="p" className="numbers__text col-main">
+        <SplitReveal as="p" className="lead-text col-main">
           {t('numbers.text')}
         </SplitReveal>
       </div>

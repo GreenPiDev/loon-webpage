@@ -196,6 +196,4 @@ export function findBrand(slug?: string) {
   return undefined
 }
 
-export const featuredSectors = sectors.filter((s) => s.featured)
-
 export const nextSector = (s: Sector) => sectors[(sectors.indexOf(s) + 1) % sectors.length]

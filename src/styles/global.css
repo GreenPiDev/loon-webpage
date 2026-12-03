@@ -1,8 +1,8 @@
 :root {
   /* Renkler (Daima paleti) */
-  --c-bg: #141414;
-  --c-bg-deep: #0d0d0d;
-  --c-bg-raise: #1a1a1a;
+  --c-bg: #000000;
+  --c-bg-deep: #000000;
+  --c-bg-raise: #111111;
   --c-fg: #ffffff;
   --c-mute: rgba(255, 255, 255, 0.56);
   --c-faint: rgba(255, 255, 255, 0.32);
@@ -29,7 +29,7 @@
   --pad: clamp(1rem, 1.1vw, 1.25rem);
   --gap: clamp(1rem, 1.6vw, 1.5rem);
   --section: clamp(6rem, 12vw, 11rem);
-  --header-h: 4rem;
+  --header-h: 4.75rem;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -58,6 +58,12 @@ html::-webkit-scrollbar-thumb {
 }
 html::-webkit-scrollbar-track {
   background: transparent;
+}
+
+/* Sayfa içeriği footer küresinin (Footer.css .footer__glow) üstünde kalır */
+#main {
+  position: relative;
+  z-index: 1;
 }
 
 body {
@@ -188,6 +194,13 @@ h4 {
   line-height: 1.1;
 }
 
+/* Bölüm giriş metni (Hakkımızda, Sektörler): 2–3. sütunu doldurur */
+.lead-text {
+  font-size: var(--fs-lead);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
 .lead {
   font-size: var(--fs-lead);
   line-height: 1.4;
@@ -198,10 +211,11 @@ h4 {
   color: var(--c-mute);
 }
 
-/* SplitText maskeleri: Türkçe büyük harf işaretleri ve kuyruklu harfler kırpılmasın */
+/* SplitText maskeleri: Türkçe büyük harf işaretleri, kuyruklu harfler ve
+   sıkı harf aralığında kutusundan taşan son harf kırpılmasın */
 .sl-mask {
-  padding-block: 0.14em;
-  margin-block: -0.14em;
+  padding: 0.14em 0.1em;
+  margin: -0.14em -0.1em;
 }
 
 /* ---------- Butonlar ---------- */

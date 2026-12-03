@@ -11,14 +11,14 @@ export function Services() {
 
   return (
     <section className="services section" id="services">
-      <div className="grid4">
+      <div className="grid4 services__grid">
         <div className="col-label services__head">
           <SplitReveal as="h2" className="label">
             {t('services.label')}
           </SplitReveal>
-          <Reveal as="p" className="mute services__sub">
+          <SplitReveal as="p" className="lead-text services__sub">
             {t('services.title')}
-          </Reveal>
+          </SplitReveal>
         </div>
         <Reveal as="ul" className="col-wide services__list" stagger={0.06} y={20}>
           {services.map((s, i) => {

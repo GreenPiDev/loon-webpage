@@ -1,17 +1,26 @@
+/* Zemin yok: küre bir önceki bölümün alanına yayılabilsin. Önceki içerik (main) z-index 1 ile
+   kürenin üstünde kalır (global.css), böylece yazılar renkle boyanmaz. */
 .footer {
   position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--c-bg);
   padding-top: var(--section);
-  border-top: 1px solid var(--c-line);
 }
 
 /* ---------- Gradyan küre ---------- */
 
+/* Küreyi taşıyan alan: footer'ın altına oturur, yukarı doğru küreyi tamamen içerecek kadar uzar.
+   Yan ve alt taşmaları keser (yatay kaydırma ve fazladan sayfa boyu oluşmaz). Kürenin
+   kenarları zaten saydam olduğu için üst sınır görünmez. */
+.footer__glow {
+  position: absolute;
+  z-index: 0;
+  inset: auto 0 0 0;
+  height: calc(max(520px, 62vw) - 22vw + 14vw);
+  overflow: hidden;
+  pointer-events: none;
+}
+
 .footer__orb {
   position: absolute;
-  z-index: -1;
   right: -12vw;
   bottom: -22vw;
   width: max(520px, 62vw);
@@ -32,69 +41,6 @@
     radial-gradient(38% 38% at 35% 68%, #1d4bff 0%, transparent 72%);
 }
 
-/* ---------- CTA ---------- */
-
-.footer__cta {
-  padding-bottom: clamp(4rem, 8vw, 7rem);
-}
-
-.footer__cta-title {
-  font-size: var(--fs-h1);
-  font-weight: 500;
-  letter-spacing: -0.05em;
-  line-height: 1.05;
-  max-width: 14ch;
-}
-
-.footer__cta-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-/* ---------- Sütunlar ---------- */
-
-.footer__cols {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.5rem var(--gap);
-  padding-bottom: clamp(3rem, 6vw, 5rem);
-}
-
-@media (min-width: 900px) {
-  .footer__cols {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.footer__head {
-  color: var(--c-mute);
-  margin-bottom: 1.25rem;
-}
-
-.footer__cols ul {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  font-size: 0.9375rem;
-}
-
-.footer__cols li {
-  overflow-wrap: anywhere;
-}
-
-/* ---------- Alt satır ---------- */
-
-.footer__bottom {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem 2rem;
-  font-size: var(--fs-small);
-  padding-block: 1.25rem;
-  border-top: 1px solid var(--c-line);
-}
-
 /* ---------- Dev logo ---------- */
 
 .footer__mega {
@@ -105,7 +51,7 @@
 }
 
 .footer__mega-inner {
-  font-size: var(--fs-mega);
+  font-size: clamp(4.5rem, 19vw, 25rem); /* --fs-mega'dan (26vw) bir kademe küçük */
   font-weight: 600;
   letter-spacing: -0.07em;
   line-height: 0.78;

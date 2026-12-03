@@ -1,11 +1,5 @@
-.numbers {
-  border-top: 1px solid var(--c-line);
-}
-
-.numbers__text {
-  font-size: var(--fs-lead);
-  line-height: 1.4;
-  max-width: 34ch;
+.numbers__head {
+  align-items: start;
 }
 
 .numbers__list {

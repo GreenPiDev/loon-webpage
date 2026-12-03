@@ -1,17 +1,10 @@
-.contact {
-  border-top: 1px solid var(--c-line);
-}
-
-.contact__title {
-  font-size: var(--fs-h2);
-  font-weight: 500;
-  letter-spacing: -0.05em;
-  line-height: 1.08;
-  max-width: 16ch;
+/* Başlık + giriş metni Hakkımızda/Sektörler ile aynı düzende; iletişim listesi altında, 2–4. sütun */
+.contact__grid {
+  align-items: start;
 }
 
 .contact__list {
-  margin-top: clamp(3rem, 6vw, 5rem);
+  margin-top: clamp(1rem, 4vw, 3rem);
 }
 
 @media (min-width: 700px) {

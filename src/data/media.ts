@@ -74,7 +74,6 @@ export const workPhoto = (slug: string, i: number) => {
 
 /** Sayfa görselleri */
 export const pagePhotos = {
-  aboutSide: '1758613656356-b3d9030a9ff8', // stüdyoda kamera başında iki kişi
   aboutWide: '1783869085187-62b92c4f053d', // çekim ekibi
   contact: '1620122303020-87ec826cf70d', // siyah-beyaz portre (Daima iletişim sayfası gibi)
 }

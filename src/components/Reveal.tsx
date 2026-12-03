@@ -1,6 +1,7 @@
 import { useRef, type CSSProperties, type ElementType, type ReactNode } from 'react'
 import { gsap, prefersReducedMotion, ScrollTrigger, SplitText, useGSAP } from '../lib/gsap'
 import { useTransition } from '../providers/Transition'
+import { useLang } from '../i18n'
 
 type SplitProps = {
   as?: ElementType
@@ -20,6 +21,9 @@ type SplitProps = {
 export function SplitReveal({ as: Tag = 'div', children, className, style, type = 'lines', delay = 0, stagger, immediate, id }: SplitProps) {
   const ref = useRef<HTMLElement>(null)
   const { ready } = useTransition()
+  // SplitText metni DOM'da böldüğü için React dil değişince metni güncelleyemez:
+  // dil değişince öğe yeniden kurulur ve yeniden bölünür.
+  const { lang } = useLang()
 
   useGSAP(
     () => {
@@ -44,11 +48,11 @@ export function SplitReveal({ as: Tag = 'div', children, className, style, type 
       })
       return () => split.revert()
     },
-    { dependencies: [ready], revertOnUpdate: true },
+    { dependencies: [ready, lang], revertOnUpdate: true },
   )
 
   return (
-    <Tag ref={ref} className={className} id={id} style={{ ...style, visibility: ready ? undefined : 'hidden' }}>
+    <Tag key={lang} ref={ref} className={className} id={id} style={{ ...style, visibility: ready ? undefined : 'hidden' }}>
       {children}
     </Tag>
   )

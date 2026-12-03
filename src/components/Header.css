@@ -25,6 +25,17 @@
   transform: translateY(-100%);
 }
 
+/* Klavyeyle odaklanınca gizliyse geri gelsin */
+.header.is-hidden:focus-within {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header {
+    transition: none;
+  }
+}
+
 .header__bar {
   position: relative;
   z-index: 2;
@@ -43,21 +54,28 @@
 
 .header__logo {
   justify-self: start;
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.05em;
+  display: inline-flex;
+  align-items: flex-start;
+  font-size: 1.875rem;
+  font-weight: 500;
+  letter-spacing: -0.035em;
   line-height: 1;
 }
 
+/* Daima tarzı: ® iri, aynı kalınlıkta, üst kenarı büyük harflerin üstüne hizalı */
 .header__logo sup {
-  font-size: 0.5em;
-  vertical-align: 0.85em;
+  font-size: 0.8em;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  vertical-align: baseline;
   margin-left: 0.04em;
+  margin-top: 0.03em;
 }
 
 .header__nav {
   display: none;
-  gap: 1.25rem;
+  gap: 1.75rem;
 }
 
 @media (min-width: 1024px) {
@@ -73,7 +91,7 @@
   overflow: hidden;
   height: 1.4em;
   line-height: 1.4em;
-  font-size: 0.9375rem;
+  font-size: 1.125rem;
 }
 
 .header__link span {
@@ -100,22 +118,18 @@
   justify-self: end;
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.75rem;
 }
 
 .header__lang {
-  display: flex;
-  gap: 0.15rem;
-}
-
-.header__lang a {
-  padding: 0.25rem 0.3rem;
-  opacity: 0.45;
+  padding: 0.4rem;
+  font-size: 1rem;
+  opacity: 0.7;
   transition: opacity 0.3s;
 }
 
-.header__lang a.is-active,
-.header__lang a:hover {
+.header__lang:hover,
+.header__lang:focus-visible {
   opacity: 1;
 }
 
@@ -132,14 +146,18 @@
 .header__burger {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  height: 2.25rem;
+  gap: 0.75rem;
+  height: 2.75rem;
+}
+
+.header__burger .mono {
+  font-size: 1rem;
 }
 
 .header__burger i {
   position: relative;
-  width: 1.25rem;
-  height: 0.5rem;
+  width: 1.625rem;
+  height: 0.625rem;
 }
 
 .header__burger i::before,

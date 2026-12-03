@@ -3,51 +3,85 @@
 }
 
 .featured__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 1rem;
-}
-
-.featured__title {
-  font-size: var(--fs-h2);
-  letter-spacing: -0.05em;
-  max-width: 16ch;
-}
-
-.featured__count {
-  font-size: var(--fs-h2);
-  font-weight: 500;
-  letter-spacing: -0.05em;
-  line-height: 1.1;
-  color: var(--c-faint);
-}
-
-.featured__intro {
-  padding-top: 1.5rem;
+  align-items: start;
   padding-bottom: clamp(3rem, 6vw, 5rem);
 }
 
-.featured__intro p {
-  max-width: 46ch;
-}
-
-.featured__list {
+/* Mobil: tek sütun, kartlar özgün sırasıyla (sütun kutuları yok sayılır) */
+.featured__grid {
   display: flex;
   flex-direction: column;
 }
 
+.featured__col {
+  display: contents;
+}
+
 .feature {
+  --h: 1.2;
   position: relative;
   display: block;
-  height: clamp(28rem, 92svh, 64rem);
+  width: 100%;
+  aspect-ratio: 1 / var(--h);
   overflow: hidden;
   isolation: isolate;
 }
 
+/* Telefonda en uzun kart bile ekrana sığsın */
 @media (max-width: 899px) {
   .feature {
-    height: 78svh;
+    max-height: 82svh;
+  }
+}
+
+/* Masaüstü: 3 eşit, bitişik sütun, kenar boşluğu yok, tüm genişlik */
+@media (min-width: 900px) {
+  .featured__grid {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    transition: grid-template-columns 0.7s var(--ease-out);
+  }
+  .featured__col {
+    display: flex;
+    flex-direction: column;
+    will-change: transform;
+  }
+  /* Boy, eşit sütun genişliğinden hesaplanır (önceki oranla aynı);
+     hover'da sütun genişleyince kart boyu zıplamaz */
+  .feature {
+    --base: calc(var(--h) * 100cqw / 3);
+    --dh: 1.5cqw; /* hover'da boyca hafif kazanç */
+    aspect-ratio: auto;
+    height: var(--base);
+    transition: height 0.7s var(--ease-out);
+  }
+}
+
+/* Hover: kart yerinde hafifçe genişler, komşuları bir o kadar daralır */
+@media (min-width: 900px) and (hover: hover) {
+  .featured__grid:has(.featured__col:nth-child(1) .feature:is(:hover, :focus-visible)) {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.96fr) minmax(0, 0.96fr);
+  }
+  .featured__grid:has(.featured__col:nth-child(2) .feature:is(:hover, :focus-visible)) {
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.08fr) minmax(0, 0.96fr);
+  }
+  .featured__grid:has(.featured__col:nth-child(3) .feature:is(:hover, :focus-visible)) {
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 0.96fr) minmax(0, 1.08fr);
+  }
+  .featured__col:has(.feature:is(:hover, :focus-visible)) .feature {
+    height: calc(var(--base) - var(--dh) / 2);
+  }
+  .featured__col .feature:is(:hover, :focus-visible) {
+    height: calc(var(--base) + var(--dh));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured__grid,
+  .feature {
+    transition: none !important;
   }
 }
 
@@ -60,58 +94,36 @@
   transition: filter 0.8s var(--ease-out);
 }
 
-.feature__shade {
+.feature__index {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, transparent 40%, rgba(0, 0, 0, 0.35));
-  pointer-events: none;
+  z-index: 2;
+  top: var(--pad);
+  left: var(--pad);
 }
 
 .feature__text {
   position: absolute;
   z-index: 2;
+  top: 50%;
   left: 50%;
-  bottom: clamp(3rem, 14%, 9rem);
-  translate: -50% 0;
-  width: calc(100% - var(--pad) * 2);
+  translate: -50% -50%;
+  width: calc(100% - var(--pad) * 4);
   text-align: center;
 }
 
 .feature__title {
-  font-size: var(--fs-h2);
-  letter-spacing: -0.05em;
+  font-size: var(--fs-h3);
+  letter-spacing: -0.04em;
   line-height: 1.05;
+  text-wrap: balance;
 }
 
 .feature__meta {
-  margin-top: 1.25rem;
+  margin-top: 1rem;
 }
 
 @media (hover: hover) {
-  .feature:hover .visual__media canvas {
+  .feature:hover .visual__media {
     filter: saturate(1.25) brightness(1.08);
-  }
-}
-
-.featured__all {
-  display: grid;
-  place-items: center;
-  padding-block: clamp(5rem, 14vw, 12rem);
-  text-align: center;
-}
-
-.featured__all-text {
-  font-size: var(--fs-display);
-  font-weight: 500;
-  letter-spacing: -0.06em;
-  line-height: 1;
-  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 0.06em;
-  transition: background-size 0.8s var(--ease-out), color 0.4s;
-  padding-bottom: 0.05em;
-}
-
-@media (hover: hover) {
-  .featured__all:hover .featured__all-text {
-    background-size: 100% 0.06em;
   }
 }

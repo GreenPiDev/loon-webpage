@@ -24,7 +24,9 @@ export function Header() {
   const [open, setOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
   const last = useRef(0)
+  const travel = useRef(0)
   const switchPath = useSwitchPath()
+  const other = lang === 'tr' ? 'en' : 'tr'
   const { pathname } = useLocation()
 
   const links = [
@@ -36,12 +38,30 @@ export function Header() {
   ]
 
   // Aşağı inerken gizlen, yukarı çıkınca geri gel
+  // Lenis yumuşak kaydırdığı için kare başına fark küçük olabilir: yön değişiminden
+  // bu yana biriken mesafeye bakılır. En üstte her zaman görünür.
   useLenisScroll((l) => {
-    const y = l.scroll
-    const down = y > last.current
-    if (Math.abs(y - last.current) > 4) setHidden(down && y > 120)
+    const y = Math.max(0, l.scroll)
+    const delta = y - last.current
     last.current = y
+    if (y < 120) {
+      travel.current = 0
+      setHidden(false)
+      return
+    }
+    if (delta === 0) return
+    // Yön değiştiyse sayaç sıfırdan başlar
+    if (Math.sign(delta) !== Math.sign(travel.current)) travel.current = 0
+    travel.current += delta
+    if (travel.current > 12) setHidden(true)
+    else if (travel.current < -12) setHidden(false)
   })
+
+  // Sayfa değişince header görünür başlasın
+  useEffect(() => {
+    travel.current = 0
+    setHidden(false)
+  }, [pathname])
 
   // Menü açıkken sayfa kaymasın
   useEffect(() => {
@@ -112,13 +132,16 @@ export function Header() {
         </nav>
 
         <div className="header__right">
-          <div className="header__lang header__in mono" role="group" aria-label={t('nav.language')}>
-            {(['tr', 'en'] as const).map((l) => (
-              <TLink key={l} to={switchPath(l)} className={l === lang ? 'is-active' : ''} aria-current={l === lang ? 'true' : undefined} hrefLang={l}>
-                {l}
-              </TLink>
-            ))}
-          </div>
+          {/* Yalnızca diğer dil görünür: tıklayınca o dile geçer */}
+          <TLink
+            to={switchPath(other)}
+            className="header__lang header__in mono"
+            hrefLang={other}
+            lang={other}
+            aria-label={t('nav.switchTo')}
+          >
+            {other}
+          </TLink>
           <TLink to={path('/contact')} className="header__link header__contact header__in">
             <span>{t('nav.contact')}</span>
             <span aria-hidden="true">{t('nav.contact')}</span>

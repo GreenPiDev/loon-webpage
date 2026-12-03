@@ -1,15 +1,5 @@
-.about {
-  border-bottom: 1px solid var(--c-line);
-}
-
 .about__grid {
   align-items: start;
-}
-
-.about__text {
-  font-size: var(--fs-lead);
-  line-height: 1.4;
-  max-width: 32ch;
 }
 
 .about__actions {
@@ -17,28 +7,4 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 2.25rem;
-}
-
-.about__side {
-  display: flex;
-  justify-content: flex-start;
-}
-
-@media (min-width: 900px) {
-  .about__side {
-    justify-content: flex-end;
-  }
-}
-
-.about__visual {
-  width: min(100%, 13rem);
-  aspect-ratio: 3 / 4;
-}
-
-@media (max-width: 899px) {
-  .about__visual {
-    width: 100%;
-    max-width: none;
-    aspect-ratio: 4 / 3;
-  }
 }

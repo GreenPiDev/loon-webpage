@@ -7,7 +7,6 @@ const tr = {
     skip: 'İçeriğe geç',
     explore: 'Keşfet',
     view: 'İncele',
-    backToTop: 'Başa dön',
     brands_one: '{{count}} marka',
     brands_other: '{{count}} marka',
     works_one: '{{count}} iş',
@@ -30,10 +29,6 @@ const tr = {
   },
   hero: {
     title: 'Dijital Ajans',
-    lead: 'Markanızın yaratıcılıkla öne çıktığı yer.',
-    tags: ['Reklam', 'Sosyal Medya', 'Prodüksiyon', 'Web'],
-    scroll: 'Aşağı kaydır',
-    since: 'Est. 2026',
   },
   showreel: {
     label: 'Showreel',
@@ -47,10 +42,8 @@ const tr = {
   },
   sectors: {
     label: 'Sektörler',
-    title: 'Sektör sektör çalışıyoruz.',
     intro:
       'Her sektörün kendi dili, kendi müşterisi ve kendi reklam kuralları var. Bir sektöre tıklayın, o alanda birlikte çalıştığımız markaları görün.',
-    all: 'Tüm sektörler',
   },
   services: {
     label: 'Ne yapıyoruz',
@@ -59,7 +52,6 @@ const tr = {
   process: {
     label: 'Süreç',
     title: 'Dört adımda, varsayıma yer bırakmadan.',
-    outro: 'Kararları rakamlar verir.',
   },
   numbers: {
     label: 'Rakamlarla LOON',
@@ -73,15 +65,6 @@ const tr = {
     address: 'Ofislerimiz',
     hours: 'Çalışma saatleri',
     social: 'Sosyal medya',
-    cta: 'Bize yazın',
-  },
-  footer: {
-    cta: 'Aklınızda bir proje mi var?',
-    site: 'Site',
-    sectors: 'Sektörler',
-    social: 'Sosyal',
-    rights: 'Tüm hakları saklıdır.',
-    privacy: 'Gizlilik',
   },
   aboutPage: {
     title: 'Hakkımızda',

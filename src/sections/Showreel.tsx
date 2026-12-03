@@ -84,7 +84,6 @@ export function Showreel() {
             LOON<sup>®</sup>
           </div>
           <div className="reel__meta mono">
-            <span>{t('showreel.label')} — 2026</span>
             <span className="reel__caption-wrap">
               <span ref={caption} className="reel__caption">
                 {captions[0]}

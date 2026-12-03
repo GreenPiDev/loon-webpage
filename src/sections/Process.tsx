@@ -39,25 +39,16 @@ export function Process() {
       </div>
 
       <Reveal as="ol" className="process__steps wrap" stagger={0.1}>
-        {steps.map((s, i) => (
+        {steps.map((s) => (
           <li key={s.title.en} className="step">
+            <h3 className="step__title">{l(s.title)}</h3>
             <div className="step__line">
               <span className="step__fill" />
             </div>
-            <span className="step__num mono">
-              {String(i + 1).padStart(2, '0')} / {String(steps.length).padStart(2, '0')}
-            </span>
-            <h3 className="step__title">{l(s.title)}</h3>
             <p className="step__text mute">{l(s.text)}</p>
           </li>
         ))}
       </Reveal>
-
-      <div className="grid4">
-        <Reveal as="p" className="process__outro mono col-wide">
-          {t('process.outro')}
-        </Reveal>
-      </div>
     </section>
   )
 }

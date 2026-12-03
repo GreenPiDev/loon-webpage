@@ -1,20 +1,22 @@
-.services {
-  border-top: 1px solid var(--c-line);
+/* Başlık + giriş metni 1. sütunda (Hakkımızda/Sektörler ile aynı stiller), liste sağda 2–4. sütun */
+.services__grid {
+  align-items: start;
 }
 
 .services__sub {
   margin-top: 1rem;
-  max-width: 22ch;
 }
 
 @media (min-width: 900px) {
   .services__head {
     position: sticky;
     top: calc(var(--header-h) + 1rem);
-    align-self: start;
   }
+  /* İlk satırın yazısı başlıkla aynı hizada: satır üst boşluğu geri alınır ve
+     satır ortası başlık satırının ortasına denk getirilir */
   .services__list {
-    grid-column: 2 / span 3;
+    --row-text: clamp(1.125rem, 1.4vw, 1.375rem);
+    margin-top: calc(var(--fs-h3) * 0.55 - 1.35rem - var(--row-text) * 0.75);
   }
 }
 
@@ -43,7 +45,7 @@
 }
 
 .service__title {
-  font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+  font-size: clamp(1.125rem, 1.4vw, 1.375rem); /* .services__list --row-text ile aynı */
   font-weight: 500;
   letter-spacing: -0.03em;
   transition: transform 0.6s var(--ease-out), color 0.4s;

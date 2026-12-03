@@ -7,16 +7,14 @@ export function Contact() {
   const { t } = useLang()
   return (
     <section className="contact section" id="contact">
-      <div className="grid4">
+      <div className="grid4 contact__grid">
         <SplitReveal as="h2" className="label col-label">
           {t('contact.label')}
         </SplitReveal>
-        <div className="col-wide contact__body">
-          <SplitReveal as="p" className="contact__title">
-            {t('contact.title')}
-          </SplitReveal>
-          <ContactList className="contact__list" />
-        </div>
+        <SplitReveal as="p" className="lead-text col-main">
+          {t('contact.title')}
+        </SplitReveal>
+        <ContactList className="col-wide contact__list" />
       </div>
     </section>
   )
