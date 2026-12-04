@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { useLang } from '../i18n'
-import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap'
+import { gsap, prefersReducedMotion, scrub, useGSAP } from '../lib/gsap'
 import { useTransition } from '../providers/Transition'
 import { SplitReveal } from '../components/Reveal'
 import './Hero.css'
@@ -18,7 +18,7 @@ export function Hero() {
         yPercent: 35,
         opacity: 0.2,
         ease: 'none',
-        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
+        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub },
       })
     },
     { scope: root, dependencies: [ready], revertOnUpdate: true },

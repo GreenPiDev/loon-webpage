@@ -1,5 +1,5 @@
 import { useRef, type CSSProperties, type ElementType, type ReactNode } from 'react'
-import { gsap, prefersReducedMotion, ScrollTrigger, SplitText, useGSAP } from '../lib/gsap'
+import { gsap, prefersReducedMotion, ScrollTrigger, SplitText, scrub, useGSAP } from '../lib/gsap'
 import { useTransition } from '../providers/Transition'
 import { useLang } from '../i18n'
 
@@ -119,7 +119,7 @@ export function useParallax(scope: React.RefObject<HTMLElement | null>, selector
           {
             yPercent: a,
             ease: 'none',
-            scrollTrigger: { trigger: box, start: 'top bottom', end: 'bottom top', scrub: true },
+            scrollTrigger: { trigger: box, start: 'top bottom', end: 'bottom top', scrub },
           },
         )
       })

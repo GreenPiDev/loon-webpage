@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { gsap, isTouchDevice, prefersReducedMotion, useGSAP } from '../lib/gsap'
+import { gsap, isTouchDevice, prefersReducedMotion, scrub, useGSAP } from '../lib/gsap'
 import './Footer.css'
 
 export function Footer() {
@@ -17,7 +17,7 @@ export function Footer() {
         {
           yPercent: 0,
           ease: 'none',
-          scrollTrigger: { trigger: '.footer__mega', start: 'top bottom', end: 'max', scrub: true, refreshPriority: -1 },
+          scrollTrigger: { trigger: '.footer__mega', start: 'top bottom', end: 'max', scrub, refreshPriority: -1 },
         },
       )
       // Küre yavaşça döner, imleci hafifçe izler

@@ -1,7 +1,7 @@
 import { useRef, type CSSProperties } from 'react'
 import { useLang } from '../i18n'
 import { sectorWorkCount, sectors } from '../data/sectors'
-import { gsap, useGSAP } from '../lib/gsap'
+import { gsap, scrub, useGSAP } from '../lib/gsap'
 import { SplitReveal, useParallax } from '../components/Reveal'
 import { TLink } from '../components/TLink'
 import { Visual } from '../components/Visual'
@@ -37,7 +37,7 @@ export function Featured() {
           const visual = el.querySelector('.feature__visual')
           if (visual)
             gsap
-              .timeline({ scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } })
+              .timeline({ scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub } })
               .fromTo(visual, { scale: 1.22 }, { scale: 1, ease: 'power2.out', duration: 1 })
               .to(visual, { scale: 1.12, ease: 'power2.in', duration: 1 }, '+=0.3')
 
@@ -59,7 +59,7 @@ export function Featured() {
           gsap.fromTo(
             col,
             { y: from },
-            { y: to, ease: 'none', scrollTrigger: { trigger: '.featured__grid', start: 'top bottom', end: 'bottom top', scrub: true } },
+            { y: to, ease: 'none', scrollTrigger: { trigger: '.featured__grid', start: 'top bottom', end: 'bottom top', scrub } },
           )
         })
       })

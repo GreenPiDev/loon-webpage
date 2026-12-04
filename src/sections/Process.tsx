@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { useLang } from '../i18n'
 import { steps } from '../data/services'
-import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap'
+import { gsap, prefersReducedMotion, scrub, useGSAP } from '../lib/gsap'
 import { Reveal, SplitReveal } from '../components/Reveal'
 import './Process.css'
 
@@ -20,7 +20,7 @@ export function Process() {
           scaleX: 1,
           ease: 'none',
           stagger: 0.5,
-          scrollTrigger: { trigger: '.process__steps', start: 'top 85%', end: 'bottom 55%', scrub: true },
+          scrollTrigger: { trigger: '.process__steps', start: 'top 85%', end: 'bottom 55%', scrub },
         },
       )
     },

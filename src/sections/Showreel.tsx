@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { useLang } from '../i18n'
-import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap'
+import { gsap, prefersReducedMotion, scrub, useGSAP } from '../lib/gsap'
 import { Visual } from '../components/Visual'
 import { Logo } from '../components/Logo'
 import { reelVideos } from '../data/media'
@@ -30,13 +30,13 @@ export function Showreel() {
         {
           clipPath: 'inset(0% 0% 0% 0%)',
           ease: 'none',
-          scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'top top', scrub: true },
+          scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'top top', scrub },
         },
       )
       gsap.fromTo(
         '.reel__brand',
         { scale: 0.72 },
-        { scale: 1, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'top top', scrub: true } },
+        { scale: 1, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'top top', scrub } },
       )
 
       let current = 0
@@ -46,7 +46,7 @@ export function Showreel() {
           trigger: root.current,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: true,
+          scrub,
           onUpdate: (self) => {
             const i = Math.min(layers.length - 1, Math.floor(self.progress * layers.length * 0.999 + 0.25))
             if (i === current) return
