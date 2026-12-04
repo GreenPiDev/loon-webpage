@@ -19,6 +19,8 @@ type Props = {
   src?: string
   /** Sessiz, döngülü video. Yalnızca görünürken oynar. */
   video?: string
+  /** Video yüklenene kadar gösterilen kare (genelde videonun ilk karesi) */
+  poster?: string
   alt?: string
   className?: string
   style?: CSSProperties
@@ -30,7 +32,7 @@ type Props = {
  * Medya alanı: fotoğraf, video ya da (hiçbiri yoksa) akışkan WebGL gradyanı.
  * Medya yüklenince yumuşakça belirir. İçteki `.visual__media` paralaks için kaydırılabilir.
  */
-export function Visual({ hue, seed = 0, photo, ratio, sizes = '100vw', src, video, alt = '', className = '', style, ...rest }: Props) {
+export function Visual({ hue, seed = 0, photo, ratio, sizes = '100vw', src, video, poster, alt = '', className = '', style, ...rest }: Props) {
   const root = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const vid = useRef<HTMLVideoElement>(null)
@@ -98,7 +100,17 @@ export function Visual({ hue, seed = 0, photo, ratio, sizes = '100vw', src, vide
     <div ref={root} className={`visual ${className}`} style={vars} aria-hidden={alt ? undefined : true} {...rest}>
       <div className="visual__media">
         {video ? (
-          <video ref={vid} src={video} muted loop playsInline preload="none" onLoadedData={loaded} />
+          <video
+            ref={vid}
+            src={video}
+            poster={poster}
+            className={poster ? 'is-loaded' : undefined}
+            muted
+            loop
+            playsInline
+            preload="none"
+            onLoadedData={loaded}
+          />
         ) : photo ? (
           <img
             ref={img}

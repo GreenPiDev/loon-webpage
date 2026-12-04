@@ -2,8 +2,9 @@
  * Ücretsiz stok medya (geçici).
  * - Fotoğraflar: Unsplash (Unsplash License: ticari kullanım serbest, atıf gerekmez). https://unsplash.com/license
  * - Videolar: Mixkit (Mixkit Free License: ticari kullanım serbest). https://mixkit.co/license/
- * TODO(LOON): Gerçek proje görselleri/videoları gelince burası değişir. Yayından önce dosyaları
- * indirip `public/media/` altında optimize edilmiş hâlde sunmak daha sağlıklıdır.
+ * TODO(LOON): Gerçek proje görselleri/videoları gelince burası değişir.
+ * Showreel videoları projede tutulur: `public/media/reel/` (720p H.264, sessiz, CRF 28, faststart).
+ * Her videonun yanında ilk karesinden alınmış bir .jpg poster vardır; video yüklenene kadar o görünür.
  */
 
 /** Unsplash fotoğraf kimliği (images.unsplash.com/photo-<id>) */
@@ -17,14 +18,14 @@ export const photoSrcSet = (id: PhotoId, ratio?: number) =>
     .map((w) => `${photoUrl(id, w, ratio ? Math.round(w / ratio) : undefined)} ${w}w`)
     .join(', ')
 
-const mixkit = (id: number) => `https://assets.mixkit.co/videos/${id}/${id}-720.mp4`
+const reel = (name: string) => ({ video: `/media/reel/${name}.mp4`, poster: `/media/reel/${name}.jpg` })
 
-/** Hero altındaki showreel katmanları (Daima'da üst bölüm videolardan oluşur) */
+/** Hero altındaki showreel katmanları (Daima'da üst bölüm videolardan oluşur). Kaynak: Mixkit. */
 export const reelVideos = [
-  { video: mixkit(44818), hue: 220 }, // koyu mürekkep akışı
-  { video: mixkit(568), hue: 200 }, // su halkaları
-  { video: mixkit(45675), hue: 20 }, // turuncu-mavi mürekkep patlaması
-  { video: mixkit(5002), hue: 10 }, // gün batımında göl
+  { ...reel('ink'), hue: 220 }, // koyu mürekkep akışı (Mixkit 44818)
+  { ...reel('ripples'), hue: 200 }, // su halkaları (Mixkit 568)
+  { ...reel('burst'), hue: 20 }, // turuncu-mavi mürekkep patlaması (Mixkit 45675)
+  { ...reel('lake'), hue: 10 }, // gün batımında göl (Mixkit 5002)
 ]
 
 /** Sektör kapakları ve iş görselleri havuzu */

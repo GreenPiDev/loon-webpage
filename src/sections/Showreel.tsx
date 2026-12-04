@@ -74,7 +74,7 @@ export function Showreel() {
         <div className="reel__frame">
           {LAYERS.map((l, i) => (
             <div key={i} className="reel__layer" style={{ zIndex: i }}>
-              <Visual hue={l.hue} seed={i + 1} video={l.video} className="reel__visual visual--dim" />
+              <Visual hue={l.hue} seed={i + 1} video={l.video} poster={l.poster} className="reel__visual visual--dim" />
             </div>
           ))}
           <div className="reel__shade" />
