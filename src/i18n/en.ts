@@ -45,7 +45,7 @@ const en: Dict = {
   sectors: {
     label: 'Sectors',
     intro:
-      'Every sector has its own language, its own customers and its own advertising rules. Pick a sector to see the brands we work with in that field.',
+      'Every sector has its own language, its own customers and its own advertising rules.',
   },
   services: {
     label: 'What we do',

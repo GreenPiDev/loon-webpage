@@ -43,7 +43,7 @@ const tr = {
   sectors: {
     label: 'Sektörler',
     intro:
-      'Her sektörün kendi dili, kendi müşterisi ve kendi reklam kuralları var. Bir sektöre tıklayın, o alanda birlikte çalıştığımız markaları görün.',
+      'Her sektörün kendi dili, kendi müşterisi ve kendi reklam kuralları var.',
   },
   services: {
     label: 'Ne yapıyoruz',
