@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { useLang } from '../i18n'
 import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap'
 import { Visual } from '../components/Visual'
+import { Logo } from '../components/Logo'
 import { reelVideos } from '../data/media'
 import './Showreel.css'
 
@@ -10,7 +11,7 @@ const LAYERS = reelVideos
 
 /**
  * Hero'nun altındaki yapışkan showreel. Bölüm yükselirken çerçeve büyüyerek tam ekrana açılır;
- * sonra kaydırdıkça katmanlar alttan açılır, ortada LOON® sabit kalır.
+ * sonra kaydırdıkça katmanlar alttan açılır, ortada LOON logosu sabit kalır.
  */
 export function Showreel() {
   const { t } = useLang()
@@ -79,7 +80,7 @@ export function Showreel() {
           ))}
           <div className="reel__shade" />
           <div className="reel__brand" aria-hidden="true">
-            LOON<sup>®</sup>
+            <Logo tone="light" className="reel__logo" />
           </div>
           <div className="reel__meta mono">
             <span className="reel__caption-wrap">
