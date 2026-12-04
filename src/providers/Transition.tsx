@@ -21,6 +21,8 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
   const lenis = useLenis()
   const curtain = useRef<CurtainHandle>(null)
   const busy = useRef(false)
+  /** navigate() sonrası yeni rotanın ekrana işlendiğini (commit) bildiren çözücü */
+  const committed = useRef<(() => void) | null>(null)
   const [ready, setReady] = useState(false)
   const [loading, setLoading] = useState(true)
 
@@ -52,7 +54,13 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       await curtain.current?.cover(pageLabel(to))
       setReady(false)
       navigate(path, { state: { viaCurtain: true } })
-      await nextFrame()
+      // React Router geçişi düşük öncelikli (startTransition) çizer: yavaş cihazda birkaç kareden uzun sürebilir.
+      // Sabit kare beklemek yerine yeni rotanın işlenmesini bekle; yoksa #services henüz yoktur ve kaydırma boşa gider.
+      await new Promise<void>((resolve) => {
+        committed.current = resolve
+        window.setTimeout(resolve, 3000) // güvenlik: işlenme sinyali gelmezse takılı kalma
+      })
+      committed.current = null
       await nextFrame()
       lenis?.start()
       // Lenis sayfa yüksekliğini 250 ms gecikmeyle günceller ve hedefi bu sınıra kırpar.
@@ -72,6 +80,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
 
   // Tarayıcı geri/ileri: perdesiz, en üste
   useEffect(() => {
+    committed.current?.()
     if ((location.state as { viaCurtain?: boolean } | null)?.viaCurtain) return
     lenis?.scrollTo(0, { immediate: true, force: true })
     requestAnimationFrame(() => ScrollTrigger.refresh())
