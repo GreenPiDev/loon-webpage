@@ -51,6 +51,14 @@ html {
   scrollbar-color: #555555 #000000;
 }
 
+/* Android: alttaki sistem gezinme çubuğu (geri/ana ekran/son uygulamalar) kök arkaplanın rengini alır.
+   index.html preloader için kökü beyaz başlatır; yükleme bitince karanlık temalı dokunmatik cihazlarda siyaha döner. */
+@media (pointer: coarse) and (prefers-color-scheme: dark) {
+  html.is-loaded {
+    background: var(--c-bg);
+  }
+}
+
 /* scrollbar-color desteklemeyen eski WebKit/Safari için */
 ::-webkit-scrollbar {
   width: 8px;

@@ -84,6 +84,11 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     else lenis.start()
   }, [lenis, loading])
 
+  // Preloader bitince kök arkaplan beyazdan çıkabilir (mobilde sistem gezinme çubuğu bu rengi alır, bkz. global.css)
+  useEffect(() => {
+    if (!loading) document.documentElement.classList.add('is-loaded')
+  }, [loading])
+
   const onLoaded = useCallback(async () => {
     const revealing = curtain.current?.reveal()
     window.setTimeout(() => setReady(true), 300)
