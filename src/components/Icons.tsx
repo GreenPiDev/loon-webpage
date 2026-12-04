@@ -12,6 +12,14 @@ export const ArrowUpRight = ({ className }: P) => (
   </svg>
 )
 
+/** E-posta zarfı (sosyal medya ikonlarıyla aynı ölçü ve çizgi kalınlığı) */
+export const MailIcon = ({ className }: P) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+    <rect x="2.75" y="5" width="18.5" height="14" />
+    <path d="m3 5.5 9 7 9-7" />
+  </svg>
+)
+
 /** Sosyal medya platform logoları (tek renk, currentColor) */
 const socialPaths = {
   instagram: (

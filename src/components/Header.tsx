@@ -5,7 +5,7 @@ import { gsap, useGSAP } from '../lib/gsap'
 import { useLenis, useLenisScroll } from '../providers/SmoothScroll'
 import { useTransition } from '../providers/Transition'
 import { site } from '../data/site'
-import { ArrowUpRight, SocialIcon } from './Icons'
+import { ArrowUpRight, MailIcon, SocialIcon } from './Icons'
 import { Logo } from './Logo'
 import { TLink } from './TLink'
 import './Header.css'
@@ -172,7 +172,8 @@ export function Header() {
           ))}
         </nav>
         <div className="menu__foot">
-          <a href={site.emailHref} className="ulink" tabIndex={open ? 0 : -1}>
+          <a href={site.emailHref} className="ulink social-link" tabIndex={open ? 0 : -1}>
+            <MailIcon className="social-icon" />
             {site.email}
           </a>
           <div className="menu__social">
