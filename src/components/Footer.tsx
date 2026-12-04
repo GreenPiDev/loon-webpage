@@ -8,11 +8,17 @@ export function Footer() {
   useGSAP(
     () => {
       if (prefersReducedMotion()) return
-      // Dev logo, footer görünür oldukça alttan yükselir
+      // Dev logo, footer görünür oldukça alttan yükselir; sayfanın en altında tam yerine oturur.
+      // Footer rotalar arasında kalıcı, sayfa tetikleyicileri (pin'ler) ondan sonra oluşuyor:
+      // refreshPriority -1 ile konumu en son hesaplanır, end 'max' ile sona her zaman ulaşılır.
       gsap.fromTo(
         '.footer__mega-inner',
         { yPercent: 55 },
-        { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.footer__mega', start: 'top bottom', end: 'bottom bottom', scrub: true } },
+        {
+          yPercent: 0,
+          ease: 'none',
+          scrollTrigger: { trigger: '.footer__mega', start: 'top bottom', end: 'max', scrub: true, refreshPriority: -1 },
+        },
       )
       // Küre yavaşça döner, imleci hafifçe izler
       gsap.to('.footer__orb-spin', { rotate: 360, duration: 28, ease: 'none', repeat: -1 })

@@ -150,10 +150,6 @@
   height: 2.75rem;
 }
 
-.header__burger .mono {
-  font-size: 1rem;
-}
-
 .header__burger i {
   position: relative;
   width: 1.625rem;

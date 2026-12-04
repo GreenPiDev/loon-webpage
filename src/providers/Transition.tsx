@@ -55,6 +55,9 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       await nextFrame()
       await nextFrame()
       lenis?.start()
+      // Lenis sayfa yüksekliğini 250 ms gecikmeyle günceller ve hedefi bu sınıra kırpar.
+      // Önceki sayfa kısaysa (ör. sektör detayı) yeni sayfadaki #services'e ulaşamaz: hemen ölç.
+      lenis?.resize()
       lenis?.scrollTo(0, { immediate: true, force: true })
       window.scrollTo(0, 0)
       ScrollTrigger.refresh()

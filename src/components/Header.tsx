@@ -152,9 +152,9 @@ export function Header() {
             className="header__burger header__in"
             aria-expanded={open}
             aria-controls="menu"
+            aria-label={open ? t('nav.close') : t('nav.menu')}
             onClick={() => setOpen((v) => !v)}
           >
-            <span className="mono">{open ? t('nav.close') : t('nav.menu')}</span>
             <i aria-hidden="true" />
           </button>
         </div>
