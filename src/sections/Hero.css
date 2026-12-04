@@ -10,7 +10,7 @@
 
 @media (max-width: 899px) {
   .hero {
-    min-height: 68svh;
+    min-height: 54svh;
   }
 }
 
@@ -29,4 +29,17 @@
   font-size: 0.42em;
   vertical-align: 0.95em;
   letter-spacing: 0;
+}
+
+/* Mobil: başlık tek satır. Genişlik, Manrope 500 ve -0.06em ile ölçüldü:
+   "LOON® Dijital Ajans" ≈ 7.54em, "LOON® Digital Agency" ≈ 8.75em (paylı bölenler). */
+@media (max-width: 899px) {
+  .hero__title {
+    white-space: nowrap;
+    font-size: min(var(--fs-display), calc((100vw - 2 * var(--pad)) / 7.9));
+  }
+
+  :lang(en) .hero__title {
+    font-size: min(var(--fs-display), calc((100vw - 2 * var(--pad)) / 9.1));
+  }
 }
