@@ -1,9 +1,10 @@
 import { forwardRef, useImperativeHandle, useRef, type ReactNode } from 'react'
 import { gsap } from '../lib/gsap'
+import { Logo } from './Logo'
 import './Curtain.css'
 
 export type CurtainHandle = {
-  /** Perde alttan yükselip ekranı kapatır; label verilirse ortada hedef sayfanın adı yazar */
+  /** Perde alttan yükselip ekranı kapatır; label verilirse ortada hedef sayfanın adı, verilmezse logo görünür */
   cover: (label?: string) => Promise<void>
   /** Perde yukarı çekilerek sayfayı açar */
   reveal: () => Promise<void>
@@ -15,12 +16,15 @@ type Props = { initiallyCovered?: boolean; children?: ReactNode }
 export const Curtain = forwardRef<CurtainHandle, Props>(function Curtain({ initiallyCovered, children }, ref) {
   const root = useRef<HTMLDivElement>(null)
   const mark = useRef<HTMLDivElement>(null)
+  const text = useRef<HTMLSpanElement>(null)
 
   useImperativeHandle(ref, () => ({
     cover: (label) =>
       new Promise((resolve) => {
-        // Yazı perdenin üstünde, perdeyle birlikte kayarak gelir (ayrı animasyonu yok)
-        if (label && mark.current) mark.current.textContent = label
+        // Sayfa adı varsa yalnızca o, yoksa (ana sayfa) yalnızca logo görünür.
+        // Perdenin üstünde, perdeyle birlikte kayarak gelir (ayrı animasyonu yok)
+        if (text.current) text.current.textContent = label ?? ''
+        mark.current?.toggleAttribute('data-label', !!label)
         gsap.set(mark.current, { y: 0, yPercent: 0, opacity: 1 })
         gsap
           .timeline({ onComplete: () => resolve() })
@@ -50,7 +54,9 @@ export const Curtain = forwardRef<CurtainHandle, Props>(function Curtain({ initi
     >
       <div className="curtain__mark-wrap">
         <div ref={mark} className="curtain__mark">
-          LOON<sup>®</sup>
+          {/* Perde beyaz: siyah logo */}
+          <Logo tone="dark" className="curtain__logo" />
+          <span ref={text} className="curtain__label" />
         </div>
       </div>
       {children}

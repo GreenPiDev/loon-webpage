@@ -20,15 +20,10 @@ export default function SectorsPage() {
         <SplitReveal as="h1" className="sectorsp__title" type="chars" immediate>
           {t('sectorsPage.title')}
         </SplitReveal>
-        <Reveal as="span" className="sectorsp__count" immediate delay={0.3}>
-          ({String(sectors.length).padStart(2, '0')})
-        </Reveal>
-      </header>
-      <div className="grid4 sectorsp__intro">
-        <Reveal as="p" className="col-main mute" immediate delay={0.4}>
+        <Reveal as="p" className="sectorsp__intro mute" immediate delay={0.4}>
           {t('sectorsPage.intro')}
         </Reveal>
-      </div>
+      </header>
 
       <ul className="sectorsp__grid wrap">
         {sectors.map((s, i) => (

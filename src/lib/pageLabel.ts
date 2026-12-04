@@ -24,7 +24,8 @@ export function pageLabel(to: string): string {
   switch (section) {
     case undefined:
     case '':
-      return t('nav.home')
+      // Ana sayfada yazı yok: perdede yalnızca logo görünür
+      return ''
     case 'about':
       return t('nav.about')
     case 'contact':

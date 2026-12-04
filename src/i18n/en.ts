@@ -88,7 +88,7 @@ const en: Dict = {
   },
   sectorsPage: {
     title: 'All Sectors',
-    intro: 'We approach every sector in its own language. Pick one to explore the brands and work in that field.',
+    intro: 'We approach every sector in its own language.',
   },
   sector: {
     label: 'Sector',

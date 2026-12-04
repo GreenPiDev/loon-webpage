@@ -1,5 +1,7 @@
 import type { L } from '../i18n'
 
+export type SocialId = 'instagram' | 'linkedin'
+
 /**
  * Sitenin tüm iletişim bilgileri burada tanımlanır. Header, Footer, iletişim listesi ve
  * diğer her yer bilgiyi buradan okur; değişiklik yalnızca bu dosyada yapılır.
@@ -37,10 +39,11 @@ export const site = {
   phoneHref: `tel:${phone.replace(/[^\d+]/g, '')}`,
   offices,
   hours: { tr: 'Pazartesi – Cumartesi, 09:00 – 19:00', en: 'Monday – Saturday, 09:00 – 19:00' } as L,
+  /** `id` platform ikonunu seçer (components/Icons.tsx → SocialIcon), `handle` ikonun yanında yazar */
   social: [
-    { label: 'Instagram', href: 'https://www.instagram.com/loonmedya/' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/loonmedya/' },
-  ],
+    { id: 'instagram', label: 'Instagram', handle: 'loonmedya', href: 'https://www.instagram.com/loonmedya/' },
+    { id: 'linkedin', label: 'LinkedIn', handle: 'Loon Medya', href: 'https://www.linkedin.com/in/loonmedya/' },
+  ] satisfies { id: SocialId; label: string; handle: string; href: string }[],
 }
 
 /** TODO(LOON): rakamlar yer tutucudur. */

@@ -329,6 +329,18 @@ h4 {
   height: 0.7em;
 }
 
+/* Sosyal medya linki: platform logosu + hesap adı + ok */
+.social-link {
+  gap: 0.55em;
+}
+
+/* .ulink svg kuralını (ok boyutu) ezer: platform logosu metinle aynı boyda */
+.ulink .social-icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+}
+
 /* Görsellerin alt kenarında kademeli bulanıklık (Daima) */
 .edge-blur {
   position: absolute;

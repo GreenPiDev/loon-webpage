@@ -5,7 +5,8 @@ import { gsap, useGSAP } from '../lib/gsap'
 import { useLenis, useLenisScroll } from '../providers/SmoothScroll'
 import { useTransition } from '../providers/Transition'
 import { site } from '../data/site'
-import { ArrowUpRight } from './Icons'
+import { ArrowUpRight, SocialIcon } from './Icons'
+import { Logo } from './Logo'
 import { TLink } from './TLink'
 import './Header.css'
 
@@ -119,7 +120,7 @@ export function Header() {
       </a>
       <div className="header__bar">
         <TLink to={path('')} className="header__logo header__in" aria-label="LOON — Ana sayfa">
-          LOON<sup>®</sup>
+          <Logo tone="light" className="header__logo-img" />
         </TLink>
 
         <nav className="header__nav" aria-label="Ana menü">
@@ -176,8 +177,17 @@ export function Header() {
           </a>
           <div className="menu__social">
             {site.social.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="ulink mono" tabIndex={open ? 0 : -1}>
-                {s.label} <ArrowUpRight />
+              <a
+                key={s.id}
+                href={s.href}
+                target="_blank"
+                rel="noreferrer"
+                className="ulink social-link"
+                aria-label={`${s.label}: ${s.handle}`}
+                tabIndex={open ? 0 : -1}
+              >
+                <SocialIcon id={s.id} className="social-icon" />
+                {s.handle} <ArrowUpRight />
               </a>
             ))}
           </div>

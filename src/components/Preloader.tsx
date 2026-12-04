@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap'
+import { Logo } from './Logo'
 import './Preloader.css'
 
 const pad = (n: number) => String(Math.round(n)).padStart(3, '0')
@@ -57,7 +58,8 @@ export function Preloader({ onDone }: { onDone: () => void }) {
         </span>
       </div>
       <div className="preloader__brand">
-        LOON<sup>®</sup>
+        {/* Açılış ekranı beyaz: siyah logo */}
+        <Logo tone="dark" alt="LOON" />
       </div>
       <div className="preloader__loading mono">{t('preloader.loading')}</div>
       <div className="preloader__bar" />

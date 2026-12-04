@@ -55,22 +55,22 @@
 .header__logo {
   justify-self: start;
   display: inline-flex;
-  align-items: flex-start;
-  font-size: 1.875rem;
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1;
+  align-items: center;
+  /* Dokunma alanı logodan biraz büyük olsun */
+  padding-block: 0.5rem;
 }
 
-/* Daima tarzı: ® iri, aynı kalınlıkta, üst kenarı büyük harflerin üstüne hizalı */
-.header__logo sup {
-  font-size: 0.8em;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0;
-  vertical-align: baseline;
-  margin-left: 0.04em;
-  margin-top: 0.03em;
+/* Header her zaman koyu zeminde: beyaz logo */
+.header__logo-img {
+  display: block;
+  height: 1.375rem;
+  width: auto;
+}
+
+@media (min-width: 768px) {
+  .header__logo-img {
+    height: 1.625rem;
+  }
 }
 
 .header__nav {

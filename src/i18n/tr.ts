@@ -86,7 +86,7 @@ const tr = {
   },
   sectorsPage: {
     title: 'Tüm Sektörler',
-    intro: 'Her sektöre kendi dilinde yaklaşıyoruz. Birini seçin, o alandaki markaları ve işleri inceleyin.',
+    intro: 'Her sektöre kendi dilinde yaklaşıyoruz.',
   },
   sector: {
     label: 'Sektör',

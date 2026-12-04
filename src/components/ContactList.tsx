@@ -1,6 +1,6 @@
 import { useLang } from '../i18n'
 import { site } from '../data/site'
-import { ArrowUpRight } from './Icons'
+import { ArrowUpRight, SocialIcon } from './Icons'
 import { Reveal } from './Reveal'
 import './ContactList.css'
 
@@ -50,8 +50,16 @@ export function ContactList({ className = '' }: { className?: string }) {
         <dt>{t('contact.social')}</dt>
         <dd className="clist__social">
           {site.social.map((s) => (
-            <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="ulink">
-              {s.label} <ArrowUpRight />
+            <a
+              key={s.id}
+              href={s.href}
+              target="_blank"
+              rel="noreferrer"
+              className="ulink social-link"
+              aria-label={`${s.label}: ${s.handle}`}
+            >
+              <SocialIcon id={s.id} className="social-icon" />
+              {s.handle} <ArrowUpRight />
             </a>
           ))}
         </dd>
