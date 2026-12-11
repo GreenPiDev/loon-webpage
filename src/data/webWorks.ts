@@ -36,5 +36,3 @@ export const webWorks: WebWork[] = [
   },
 ]
 
-/** Görünen alan adı: https://www. ve sondaki / atılır */
-export const domainOf = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')

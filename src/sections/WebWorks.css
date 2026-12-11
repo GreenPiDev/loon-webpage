@@ -60,22 +60,18 @@
   transition: transform 0.7s var(--ease-out), color 0.4s;
 }
 
+/* Sektör + ok (adres gösterilmez) */
 .webwork__meta {
   grid-column: 2;
   display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.webwork__domain {
-  display: inline-flex;
   align-items: center;
-  gap: 0.45em;
+  gap: 0.6rem;
 }
 
 .webwork__arrow {
-  width: 0.75em;
-  height: 0.75em;
+  flex-shrink: 0;
+  width: 0.85rem;
+  height: 0.85rem;
   transition: transform 0.6s var(--ease-out), color 0.4s;
 }
 
@@ -98,7 +94,7 @@
   }
   .webwork__meta {
     grid-column: 4;
-    align-items: flex-end;
+    justify-content: flex-end;
     text-align: right;
   }
 }

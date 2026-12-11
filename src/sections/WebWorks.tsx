@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useLang } from '../i18n'
-import { domainOf, webWorks } from '../data/webWorks'
+import { webWorks } from '../data/webWorks'
 import { gsap, isTouchDevice, prefersReducedMotion, useGSAP } from '../lib/gsap'
 import { Reveal, SplitReveal } from '../components/Reveal'
 import { Visual } from '../components/Visual'
@@ -102,10 +102,7 @@ export function WebWorks() {
               <span className="webwork__name">{w.name}</span>
               <span className="webwork__meta">
                 <span className="mono mute">{l(w.sector)}</span>
-                <span className="webwork__domain mono">
-                  {domainOf(w.url)}
-                  <ArrowUpRight className="webwork__arrow" />
-                </span>
+                <ArrowUpRight className="webwork__arrow" />
               </span>
               <Visual hue={22} seed={i + 3} src={w.image} className="webwork__shot" />
               <span className="sr-only">{t('webWorks.newTab')}</span>
