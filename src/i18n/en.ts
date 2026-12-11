@@ -51,6 +51,12 @@ const en: Dict = {
     label: 'What we do',
     title: 'Six disciplines, one team, one brand voice.',
   },
+  webWorks: {
+    label: 'Web Projects',
+    intro: 'Fast websites that carry the brand’s identity and work flawlessly on every screen. A selection of what’s live.',
+    visit: 'Visit site',
+    newTab: '(opens in a new tab)',
+  },
   process: {
     label: 'Process',
     title: 'Four steps, with no room for guesswork.',

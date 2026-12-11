@@ -49,6 +49,12 @@ const tr = {
     label: 'Ne yapıyoruz',
     title: 'Altı disiplin, tek ekip, tek marka dili.',
   },
+  webWorks: {
+    label: 'Web Projeleri',
+    intro: 'Markanın kimliğini taşıyan, hızlı ve her ekranda kusursuz çalışan siteler. Yayında olanlardan bir seçki.',
+    visit: 'Siteyi aç',
+    newTab: '(yeni sekmede açılır)',
+  },
   process: {
     label: 'Süreç',
     title: 'Dört adımda, varsayıma yer bırakmadan.',
